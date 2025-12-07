@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vocab Quiz: Cycle 7 Quarter 2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .student-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .student-info input {
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+
+        .student-info input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            background: #667eea;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-size: 1.3em;
+            margin-bottom: 20px;
+        }
+
+        .question {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+            font-size: 1.05em;
+        }
+
+        .matching-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .word-item {
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            border: 2px solid #ddd;
+        }
+
+        .definition-item {
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            border: 2px solid #ddd;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: white;
+            border-radius: 5px;
+            border: 2px solid #ddd;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .option:hover {
+            background: #f0f4ff;
+            border-color: #667eea;
+        }
+
+        .option input[type="radio"] {
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+
+        .correct-indicator {
+            margin-left: auto;
+            font-weight: bold;
+            color: #28a745;
+        }
+
+        .incorrect-indicator {
+            margin-left: auto;
+            font-weight: bold;
+            color: #dc3545;
+        }
+
+        select.correct {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+
+        select.incorrect {
+            border-color: #dc3545;
+            background: #f8d7da;
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+            font-family: inherit;
+        }
+
+        input[type="text"].correct, textarea.correct {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+
+        input[type="text"].incorrect, textarea.incorrect {
+            border-color: #dc3545;
+            background: #f8d7da;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #28a745;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #dc3545;
+        }
+
+        textarea {
+            min-height: 60px;
+            resize: vertical;
+        }
+
+        input[type="text"]:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .word-box {
+            background: #e9ecef;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .word-chip {
+            background: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: 2px solid #667eea;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .submit-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 8px;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+            background: white;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .matching-row {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .matching-word {
+            flex: 0 0 200px;
+            font-weight: 600;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            border: 2px solid #667eea;
+            color: #667eea;
+        }
+
+        .matching-select {
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Jeddah Knowledge International School</h1>
+            <p>Vocab Quiz: Cycle 7 Quarter 2</p>
+        </div>
+
+        <div class="student-info">
+            <input type="text" placeholder="Name" id="studentName">
+            <input type="text" placeholder="Grade: 10" value="10" id="studentGrade">
+            <input type="date" id="quizDate">
+            <input type="text" placeholder="Score: 10/" value="10" id="score">
+        </div>
+
+        <!-- Part A: Matching -->
+        <div class="section">
+            <div class="section-title">Part A – Match the Word with Its Definition (5)</div>
+            <div id="partA"></div>
+        </div>
+
+        <!-- Part B: Multiple Choice -->
+        <div class="section">
+            <div class="section-title">Part B – Multiple Choice Questions (5)</div>
+            <div id="partB"></div>
+        </div>
+
+        <!-- Part C: Fill in the Blanks -->
+        <div class="section">
+            <div class="section-title">Part C – Fill in the Blanks (5)</div>
+            <div id="partC"></div>
+        </div>
+
+        <!-- Part D: Create Sentences -->
+        <div class="section">
+            <div class="section-title">Part D – Create sentences using the following words (5)</div>
+            <div id="partD"></div>
+        </div>
+
+        <button class="submit-btn" onclick="alert('Quiz submitted! (This is a practice version)')">Submit Quiz</button>
+    </div>
+
+    <script>
+        // Set today's date
+        document.getElementById('quizDate').valueAsDate = new Date();
+
+        // Shuffle function
+        function shuffle(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        // Answer Keys
+        const partAAnswers = {
+            "Arbitrary": "Based on personal choice rather than logic",
+            "Opulence": "Great wealth or luxuriousness",
+            "Rapt": "Punish or scold harshly",
+            "Chastise": "Punish or scold harshly",
+            "Plight": "Severe difficulty or a challenging situation",
+            "Lithe": "Graceful, flexible and bending easily",
+            "Effrontery": "Bold disrespect or shameless behaviour",
+            "Somnolent": "Sleepy or drowsy",
+            "Veto": "To reject or forbid officially"
+        };
+
+        // Part A: Matching Questions (Combined from both versions)
+        const partAQuestions = [
+            { word: "Arbitrary", definition: "Based on personal choice rather than logic" },
+            { word: "Opulence", definition: "Great wealth or luxuriousness" },
+            { word: "Rapt", definition: "Punish or scold harshly" },
+            { word: "Chastise", definition: "Punish or scold harshly" },
+            { word: "Plight", definition: "Severe difficulty or a challenging situation" },
+            { word: "Lithe", definition: "Graceful, flexible and bending easily" },
+            { word: "Effrontery", definition: "Bold disrespect or shameless behaviour" },
+            { word: "Somnolent", definition: "Sleepy or drowsy" },
+            { word: "Veto", definition: "To reject or forbid officially" }
+        ];
+
+        const shuffledPartA = shuffle(partAQuestions);
+        const partAContainer = document.getElementById('partA');
+
+        shuffledPartA.forEach((q, index) => {
+            const definitions = shuffle(partAQuestions.map(item => item.definition));
+            
+            const questionDiv = document.createElement('div');
+            questionDiv.className = 'question';
+            questionDiv.innerHTML = `
+                <div class="matching-row">
+                    <div class="matching-word">${index + 1}. ${q.word}</div>
+                    <select class="matching-select" data-word="${q.word}" data-correct="${q.definition}">
+                        <option value="">Select definition...</option>
+                        ${definitions.map(def => `<option value="${def}">${def}</option>`).join('')}
+                    </select>
+                </div>
+                <div class="feedback-container"></div>
+            `;
+            partAContainer.appendChild(questionDiv);
+            
+            // Add event listener for immediate feedback
+            const select = questionDiv.querySelector('select');
+            select.addEventListener('change', function() {
+                const feedbackContainer = questionDiv.querySelector('.feedback-container');
+                const selectedAnswer = this.value;
+                const correctAnswer = this.dataset.correct;
+                
+                feedbackContainer.innerHTML = '';
+                this.classList.remove('correct', 'incorrect');
+                
+                if (selectedAnswer) {
+                    if (selectedAnswer === correctAnswer) {
+                        this.classList.add('correct');
+                        feedbackContainer.innerHTML = '<div class="feedback correct">✓ Correct!</div>';
+                    } else {
+                        this.classList.add('incorrect');
+                        feedbackContainer.innerHTML = `<div class="feedback incorrect">✗ Incorrect. The correct answer is: ${correctAnswer}</div>`;
+                    }
+                }
+            });
+        });
+
+        // Part B: Multiple Choice Questions (Combined from both versions)
+        const partBQuestions = [
+            {
+                question: "1. Lithe describes someone who is:",
+                options: [
+                    "A. Clumsy and slow",
+                    "B. Graceful and flexible",
+                    "C. Easily distracted",
+                    "D. Very bold"
+                ],
+                correct: "B. Graceful and flexible"
+            },
+            {
+                question: "2. Effrontery refers to:",
+                options: [
+                    "A. Respectful behavior",
+                    "B. Shameless boldness",
+                    "C. Deep regret",
+                    "D. Quiet obedience"
+                ],
+                correct: "B. Shameless boldness"
+            },
+            {
+                question: "3. Someone somnolent is:",
+                options: [
+                    "A. Sleepy or drowsy",
+                    "B. Angry and loud",
+                    "C. Extremely focused",
+                    "D. Jealous and rude"
+                ],
+                correct: "A. Sleepy or drowsy"
+            },
+            {
+                question: "4. Affectation is:",
+                options: [
+                    "A. A natural behavior",
+                    "B. A fake behavior used to impress",
+                    "C. A moment of panic",
+                    "D. A sign of stress"
+                ],
+                correct: "B. A fake behavior used to impress"
+            },
+            {
+                question: "5. A veto is:",
+                options: [
+                    "A. An official approval",
+                    "B. A polite suggestion",
+                    "C. A formal rejection or cancellation",
+                    "D. A request for help"
+                ],
+                correct: "C. A formal rejection or cancellation"
+            },
+            {
+                question: "1. Something arbitrary is:",
+                options: [
+                    "A. Based on clear rules",
+                    "B. Random or without reason",
+                    "C. Carefully planned",
+                    "D. Extremely dangerous"
+                ],
+                correct: "B. Random or without reason"
+            },
+            {
+                question: "2. To beseech someone means to:",
+                options: [
+                    "A. Punish them harshly",
+                    "B. Beg or implore urgently",
+                    "C. Ignore them",
+                    "D. Confuse them"
+                ],
+                correct: "B. Beg or implore urgently"
+            },
+            {
+                question: "3. A dismal situation is:",
+                options: [
+                    "A. Hopeful",
+                    "B. Very gloomy or depressing",
+                    "C. Funny",
+                    "D. Loud and chaotic"
+                ],
+                correct: "B. Very gloomy or depressing"
+            },
+            {
+                question: "4. Inaudible means:",
+                options: [
+                    "A. Unable to be heard",
+                    "B. Easy to see",
+                    "C. Very confusing",
+                    "D. Full of energy"
+                ],
+                correct: "A. Unable to be heard"
+            },
+            {
+                question: "5. Interim most closely means:",
+                options: [
+                    "A. Temporary or in the meantime",
+                    "B. Excellent and unmatched",
+                    "C. Harsh and strict",
+                    "D. A serious moral error"
+                ],
+                correct: "A. Temporary or in the meantime"
+            }
+        ];
+
+        const shuffledPartB = shuffle(partBQuestions);
+        const partBContainer = document.getElementById('partB');
+
+        shuffledPartB.forEach((q, index) => {
+            const shuffledOptions = shuffle(q.options);
+            const questionDiv = document.createElement('div');
+            questionDiv.className = 'question';
+            questionDiv.innerHTML = `
+                <div class="question-text">${q.question}</div>
+                <div class="options">
+                    ${shuffledOptions.map((opt, i) => `
+                        <label class="option" data-option="${opt}">
+                            <input type="radio" name="partB_${index}" value="${opt}">
+                            ${opt}
+                        </label>
+                    `).join('')}
+                </div>
+                <div class="feedback-container"></div>
+            `;
+            partBContainer.appendChild(questionDiv);
+            
+            // Add event listeners for immediate feedback
+            const radioButtons = questionDiv.querySelectorAll('input[type="radio"]');
+            radioButtons.forEach(radio => {
+                radio.addEventListener('change', function() {
+                    const feedbackContainer = questionDiv.querySelector('.feedback-container');
+                    const allOptions = questionDiv.querySelectorAll('.option');
+                    const selectedAnswer = this.value;
+                    const correctAnswer = q.correct;
+                    
+                    // Reset all options
+                    allOptions.forEach(opt => {
+                        opt.classList.remove('correct', 'incorrect');
+                    });
+                    
+                    feedbackContainer.innerHTML = '';
+                    
+                    if (selectedAnswer === correctAnswer) {
+                        this.parentElement.classList.add('correct');
+                        feedbackContainer.innerHTML = '<div class="feedback correct">✓ Correct!</div>';
+                    } else {
+                        this.parentElement.classList.add('incorrect');
+                        // Highlight the correct answer
+                        allOptions.forEach(opt => {
+                            if (opt.dataset.option === correctAnswer) {
+                                opt.classList.add('correct');
+                            }
+                        });
+                        feedbackContainer.innerHTML = `<div class="feedback incorrect">✗ Incorrect. The correct answer is: ${correctAnswer}</div>`;
+                    }
+                });
+            });
+        });
+
+        // Part C: Fill in the Blanks (Combined from both versions)
+        const partCQuestions = [
+            {
+                wordBox: ["plight", "chastise", "repentance", "corporal", "affectation"],
+                questions: [
+                    { text: "1. His dramatic accent was an ________, something he put on to impress others.", answer: "affectation" },
+                    { text: "2. The soldiers faced ________ punishment for disobeying orders.", answer: "corporal" },
+                    { text: "3. She showed deep ________ after realising the harm she caused.", answer: "repentance" },
+                    { text: "4. The charity aimed to help families in a difficult and heartbreaking ________.", answer: "plight" },
+                    { text: "5. The teacher had to ________ the student for repeatedly ignoring instructions.", answer: "chastise" }
+                ]
+            },
+            {
+                wordBox: ["forbid", "corporal", "repentance", "interim", "somnolent"],
+                questions: [
+                    { text: "1. The principal may ________ students from entering the lab without permission.", answer: "forbid" },
+                    { text: "2. After realizing his mistake, he showed genuine ________.", answer: "repentance" },
+                    { text: "3. Soldiers feared ________ punishment for disobeying direct orders.", answer: "corporal" },
+                    { text: "4. The company hired an ________ manager until a permanent one could be found.", answer: "interim" },
+                    { text: "5. After the long overnight trip, everyone felt exhausted and ________.", answer: "somnolent" }
+                ]
+            }
+        ];
+
+        const shuffledPartC = shuffle(partCQuestions);
+        const partCContainer = document.getElementById('partC');
+
+        shuffledPartC.forEach((section, sectionIndex) => {
+            const sectionDiv = document.createElement('div');
+            sectionDiv.className = 'question';
+            
+            const wordBoxHTML = `
+                <div class="word-box">
+                    ${section.wordBox.map(word => `<span class="word-chip">${word}</span>`).join('')}
+                </div>
+            `;
+            
+            const shuffledQuestions = shuffle(section.questions);
+            const questionsHTML = shuffledQuestions.map((q, qIndex) => `
+                <div style="margin-bottom: 15px;">
+                    <div style="margin-bottom: 5px; font-weight: 500;">${q.text}</div>
+                    <input type="text" placeholder="Type your answer here..." 
+                           data-answer="${q.answer}" 
+                           class="partC-input"
+                           data-section="${sectionIndex}" 
+                           data-question="${qIndex}">
+                    <div class="feedback-container-c-${sectionIndex}-${qIndex}"></div>
+                </div>
+            `).join('');
+            
+            sectionDiv.innerHTML = wordBoxHTML + questionsHTML;
+            partCContainer.appendChild(sectionDiv);
+            
+            // Add event listeners for immediate feedback
+            const inputs = sectionDiv.querySelectorAll('.partC-input');
+            inputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    const userAnswer = this.value.trim().toLowerCase();
+                    const correctAnswer = this.dataset.answer.toLowerCase();
+                    const sectionIdx = this.dataset.section;
+                    const questionIdx = this.dataset.question;
+                    const feedbackContainer = sectionDiv.querySelector(`.feedback-container-c-${sectionIdx}-${questionIdx}`);
+                    
+                    this.classList.remove('correct', 'incorrect');
+                    feedbackContainer.innerHTML = '';
+                    
+                    if (userAnswer) {
+                        if (userAnswer === correctAnswer) {
+                            this.classList.add('correct');
+                            feedbackContainer.innerHTML = '<div class="feedback correct">✓ Correct!</div>';
+                        } else {
+                            this.classList.add('incorrect');
+                            feedbackContainer.innerHTML = `<div class="feedback incorrect">✗ Incorrect. The correct answer is: ${this.dataset.answer}</div>`;
+                        }
+                    }
+                });
+            });
+        });
+
+        // Part D: Create Sentences (Combined from both versions)
+        const partDWords = [
+            "Rapt", "Forbid", "Peerless", "Rigor", "Deign",
+            "inaudible", "peerless", "beseech", "rigor", "deign"
+        ];
+
+        const shuffledPartD = shuffle(partDWords);
+        const partDContainer = document.getElementById('partD');
+
+        shuffledPartD.forEach((word, index) => {
+            const questionDiv = document.createElement('div');
+            questionDiv.className = 'question';
+            questionDiv.innerHTML = `
+                <div class="question-text">${index + 1}. ${word}</div>
+                <textarea placeholder="Write your sentence here..."></textarea>
+            `;
+            partDContainer.appendChild(questionDiv);
+        });
+    </script>
+</body>
+</html>
