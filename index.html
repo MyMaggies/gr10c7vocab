@@ -356,7 +356,7 @@
         const partAAnswers = {
             "Arbitrary": "Based on personal choice rather than logic",
             "Opulence": "Great wealth or luxuriousness",
-            "Rapt": "Punish or scold harshly",
+            "Rapt": "Filled with intense attention or fascination",
             "Chastise": "Punish or scold harshly",
             "Plight": "Severe difficulty or a challenging situation",
             "Lithe": "Graceful, flexible and bending easily",
@@ -369,7 +369,7 @@
         const partAQuestions = [
             { word: "Arbitrary", definition: "Based on personal choice rather than logic" },
             { word: "Opulence", definition: "Great wealth or luxuriousness" },
-            { word: "Rapt", definition: "Punish or scold harshly" },
+            { word: "Rapt", definition: "Filled with intense attention or fascination" },
             { word: "Chastise", definition: "Punish or scold harshly" },
             { word: "Plight", definition: "Severe difficulty or a challenging situation" },
             { word: "Lithe", definition: "Graceful, flexible and bending easily" },
@@ -583,21 +583,21 @@
             {
                 wordBox: ["plight", "chastise", "repentance", "corporal", "affectation"],
                 questions: [
-                    { text: "1. His dramatic accent was an ________, something he put on to impress others.", answer: "affectation" },
-                    { text: "2. The soldiers faced ________ punishment for disobeying orders.", answer: "corporal" },
-                    { text: "3. She showed deep ________ after realising the harm she caused.", answer: "repentance" },
-                    { text: "4. The charity aimed to help families in a difficult and heartbreaking ________.", answer: "plight" },
-                    { text: "5. The teacher had to ________ the student for repeatedly ignoring instructions.", answer: "chastise" }
+                    { text: "1. His theatrical accent was an ________, something he used to impress others.", answer: "affectation" },
+                    { text: "2. The soldiers received ________ punishment for disobeying orders.", answer: "corporal" },
+                    { text: "3. She demonstrated deep ________ after realizing the harm she caused.", answer: "repentance" },
+                    { text: "4. The organization aimed to help families in a difficult and heartbreaking ________.", answer: "plight" },
+                    { text: "5. The instructor had to ________ the student for repeatedly ignoring instructions.", answer: "chastise" }
                 ]
             },
             {
                 wordBox: ["forbid", "corporal", "repentance", "interim", "somnolent"],
                 questions: [
-                    { text: "1. The principal may ________ students from entering the lab without permission.", answer: "forbid" },
-                    { text: "2. After realizing his mistake, he showed genuine ________.", answer: "repentance" },
-                    { text: "3. Soldiers feared ________ punishment for disobeying direct orders.", answer: "corporal" },
-                    { text: "4. The company hired an ________ manager until a permanent one could be found.", answer: "interim" },
-                    { text: "5. After the long overnight trip, everyone felt exhausted and ________.", answer: "somnolent" }
+                    { text: "1. The principal will ________ students from entering the lab without permission.", answer: "forbid" },
+                    { text: "2. After realizing his error, he showed genuine ________.", answer: "repentance" },
+                    { text: "3. Soldiers worried about ________ punishment for disobeying direct orders.", answer: "corporal" },
+                    { text: "4. The company hired an ________ manager until a permanent one was found.", answer: "interim" },
+                    { text: "5. After the extended overnight trip, everyone felt exhausted and ________.", answer: "somnolent" }
                 ]
             }
         ];
@@ -659,21 +659,123 @@
 
         // Part D: Create Sentences (Combined from both versions)
         const partDWords = [
-            "Rapt", "Forbid", "Peerless", "Rigor", "Deign",
-            "inaudible", "peerless", "beseech", "rigor", "deign"
+            {
+                word: "Rapt",
+                sentences: [
+                    "The audience was rapt as the speaker told her inspiring story.",
+                    "The teacher gave a rapt to the student for misbehaving.",
+                    "He felt rapt when he finished his homework quickly."
+                ],
+                correct: "The audience was rapt as the speaker told her inspiring story."
+            },
+            {
+                word: "Forbid",
+                sentences: [
+                    "My parents forbid me from staying up too late on weeknights.",
+                    "The sign forbids everyone to enter the construction zone.",
+                    "She forbid her excitement when she won the prize."
+                ],
+                correct: "My parents forbid me from staying up too late on weeknights."
+            },
+            {
+                word: "Peerless",
+                sentences: [
+                    "Her peerless performance in the competition earned her first place.",
+                    "The peerless weather made everyone stay indoors.",
+                    "He used peerless to describe his new shoes."
+                ],
+                correct: "Her peerless performance in the competition earned her first place."
+            },
+            {
+                word: "Rigor",
+                sentences: [
+                    "The rigor of the training program prepared athletes for the championship.",
+                    "She felt rigor when she saw the difficult test questions.",
+                    "The rigor outside made it difficult to see clearly."
+                ],
+                correct: "The rigor of the training program prepared athletes for the championship."
+            },
+            {
+                word: "Deign",
+                sentences: [
+                    "The famous author did not deign to respond to the criticism.",
+                    "I will deign my room before my parents come home.",
+                    "She asked him to deign the problem for her."
+                ],
+                correct: "The famous author did not deign to respond to the criticism."
+            },
+            {
+                word: "Inaudible",
+                sentences: [
+                    "The whisper was inaudible from across the noisy cafeteria.",
+                    "The painting was so inaudible that everyone admired it.",
+                    "He felt inaudible after running the marathon."
+                ],
+                correct: "The whisper was inaudible from across the noisy cafeteria."
+            },
+            {
+                word: "Beseech",
+                sentences: [
+                    "She had to beseech her parents to let her attend the concert.",
+                    "The beseech was too heavy to carry up the stairs.",
+                    "He will beseech the answer on the whiteboard."
+                ],
+                correct: "She had to beseech her parents to let her attend the concert."
+            }
         ];
 
         const shuffledPartD = shuffle(partDWords);
         const partDContainer = document.getElementById('partD');
 
-        shuffledPartD.forEach((word, index) => {
+        shuffledPartD.forEach((item, index) => {
+            const shuffledSentences = shuffle(item.sentences);
             const questionDiv = document.createElement('div');
             questionDiv.className = 'question';
             questionDiv.innerHTML = `
-                <div class="question-text">${index + 1}. ${word}</div>
-                <textarea placeholder="Write your sentence here..."></textarea>
+                <div class="question-text">${index + 1}. ${item.word} - Select the correct sentence:</div>
+                <div class="options">
+                    ${shuffledSentences.map((sentence, i) => `
+                        <label class="option" data-option="${sentence}">
+                            <input type="radio" name="partD_${index}" value="${sentence}">
+                            ${sentence}
+                        </label>
+                    `).join('')}
+                </div>
+                <div class="feedback-container"></div>
             `;
             partDContainer.appendChild(questionDiv);
+            
+            // Add event listeners for immediate feedback
+            const radioButtons = questionDiv.querySelectorAll('input[type="radio"]');
+            radioButtons.forEach(radio => {
+                radio.addEventListener('change', function() {
+                    const feedbackContainer = questionDiv.querySelector('.feedback-container');
+                    const allOptions = questionDiv.querySelectorAll('.option');
+                    const selectedAnswer = this.value;
+                    const correctAnswer = item.correct;
+                    
+                    // Reset all options
+                    allOptions.forEach(opt => {
+                        opt.classList.remove('correct', 'incorrect');
+                    });
+                    
+                    feedbackContainer.innerHTML = '';
+                    
+                    if (selectedAnswer === correctAnswer) {
+                        this.parentElement.classList.add('correct');
+                        feedbackContainer.innerHTML = '<div class="feedback correct">✓ Correct!</div>';
+                    } else {
+                        this.parentElement.classList.add('incorrect');
+                        // Highlight the correct answer
+                        allOptions.forEach(opt => {
+                            if (opt.dataset.option === correctAnswer) {
+                                opt.classList.add('correct');
+                            }
+                        });
+                        feedbackContainer.innerHTML = `<div class="feedback incorrect">✗ Incorrect. The correct sentence is: "${correctAnswer}"</div>`;
+                    }
+                });
+            });
         });
     </script>
 </body>
